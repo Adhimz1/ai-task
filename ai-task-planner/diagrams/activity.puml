@@ -1,0 +1,27 @@
+@startuml
+start
+:User memasukkan judul tugas;
+:Sistem menampilkan form input;
+
+if (User klik "Minta Saran AI"?) then (Ya)
+  :Sistem mengirim judul ke AI Assistant;
+  :AI Assistant memproses dan menganalisis judul;
+  :AI Assistant menghasilkan saran deskripsi;
+  :Sistem menampilkan saran ke User;
+  
+  if (User setuju dengan saran?) then (Ya)
+    :Gunakan saran AI sebagai deskripsi;
+  else (Tidak)
+    :User menulis deskripsi manual;
+  endif
+else (Tidak)
+  :User menulis deskripsi manual;
+endif
+
+:User klik "Simpan Tugas";
+:Sistem menyimpan tugas ke database;
+:Sistem menampilkan tugas di daftar;
+:Update statistik (Admin dapat melihat);
+
+stop
+@enduml

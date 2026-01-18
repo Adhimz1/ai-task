@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code - AI Task Planner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        .qr-code {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .url {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+        }
+        .instructions {
+            margin-top: 20px;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .instructions li {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 AI Task Planner</h1>
+        <p>Scan QR Code ini dari HP Anda</p>
+        
+        <div class="qr-code">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=http://192.168.1.7:3000" 
+                 alt="QR Code" 
+                 width="300" 
+                 height="300">
+        </div>
+        
+        <div class="url">
+            http://192.168.1.7:3000
+        </div>
+        
+        <div class="instructions">
+            <h3>📱 Cara Menggunakan:</h3>
+            <ol>
+                <li>Buka kamera HP atau QR scanner</li>
+                <li>Scan QR code di atas</li>
+                <li>Klik link yang muncul</li>
+                <li>Aplikasi akan terbuka!</li>
+            </ol>
+            
+            <h3>💡 Atau Manual:</h3>
+            <ol>
+                <li>Buka browser di HP</li>
+                <li>Ketik: <strong>192.168.1.7:3000</strong></li>
+                <li>Tekan Enter</li>
+            </ol>
+            
+            <p><strong>⚠️ Catatan:</strong> HP dan komputer harus terhubung ke WiFi yang sama!</p>
+        </div>
+    </div>
+</body>
+</html>

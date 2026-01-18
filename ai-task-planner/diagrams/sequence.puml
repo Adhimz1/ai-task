@@ -1,0 +1,39 @@
+@startuml
+actor User
+participant "Frontend\n(Next.js)" as UI
+participant "Backend/API" as API
+participant "AI Service\n(Gemini/OpenAI)" as AI
+
+User -> UI: Masukkan judul tugas "Belajar Next.js"
+User -> UI: Klik "Minta Saran AI"
+
+UI -> UI: Validasi input
+UI -> API: POST /api/generate-suggestion\n{title: "Belajar Next.js"}
+
+API -> AI: Request deskripsi cerdas\ndengan context tugas
+activate AI
+AI -> AI: Analisis judul tugas
+AI -> AI: Generate saran berdasarkan\nkonteks dan best practices
+AI --> API: Return deskripsi:\n"Saran: Mulai dengan konsep dasar\nselama 30 menit, lalu praktik\nlangsung 1 jam..."
+deactivate AI
+
+API --> UI: Response JSON\n{suggestion: "..."}
+UI -> UI: Tampilkan saran di form
+
+UI --> User: Menampilkan saran AI di layar
+
+User -> UI: Review saran
+alt User menerima saran
+    User -> UI: Klik "Simpan Tugas"
+    UI -> API: POST /api/tasks\n{title, description}
+    API --> UI: Task created
+    UI --> User: Tampilkan notifikasi sukses
+else User menolak saran
+    User -> UI: Edit deskripsi manual
+    User -> UI: Klik "Simpan Tugas"
+    UI -> API: POST /api/tasks\n{title, customDescription}
+    API --> UI: Task created
+    UI --> User: Tampilkan notifikasi sukses
+end
+
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+left to right direction
+actor "User" as U
+actor "AI Assistant" as AI
+actor "Admin" as A
+
+rectangle "AI Task Planner System" {
+  ' Authentication Use Cases
+  U -- (Login)
+  U -- (Register)
+  A -- (Login)
+  
+  ' User Use Cases
+  U -- (Membuat Tugas Baru)
+  U -- (Melihat Daftar Tugas)
+  U -- (Menandai Tugas Selesai)
+  U -- (Menghapus Tugas)
+  U -- (Logout)
+  
+  (Membuat Tugas Baru) ..> (Memberikan Saran AI) : <<include>>
+  AI -- (Memberikan Saran AI)
+  
+  ' Admin Use Cases
+  A -- (Memantau Statistik Tugas)
+  A -- (Mengelola Data Pengguna)
+  A -- (Melihat Aktivitas Sistem)
+  A -- (Melihat Semua Tugas)
+  A -- (Logout)
+}
+@enduml

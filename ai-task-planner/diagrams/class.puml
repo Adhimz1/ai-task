@@ -1,0 +1,101 @@
+@startuml
+class User {
+  +String id
+  +String nama
+  +String email
+  +String password
+  +String role
+  +Date createdAt
+  --
+  +createTask()
+  +viewTasks()
+  +updateTask()
+  +deleteTask()
+  +login()
+  +logout()
+}
+
+class Task {
+  +String id
+  +String judul
+  +String deskripsi
+  +Boolean isDone
+  +Date createdAt
+  +Date updatedAt
+  --
+  +markAsComplete()
+  +markAsIncomplete()
+  +update()
+}
+
+class AIService {
+  +String apiKey
+  +String model
+  --
+  +generateDescription(title: String): String
+  +analyzePriority(task: Task): String
+  +suggestDeadline(task: Task): Date
+}
+
+class Admin {
+  +String adminId
+  +String nama
+  +String role
+  --
+  +viewStats(): Statistics
+  +viewAllUsers(): User[]
+  +viewAllTasks(): Task[]
+  +generateReport(): Report
+}
+
+class Statistics {
+  +int totalUsers
+  +int totalTasks
+  +int completedTasks
+  +int pendingTasks
+  +Date lastUpdated
+  --
+  +calculate()
+  +refresh()
+}
+
+class AuthService {
+  --
+  +login(email: String, password: String): User
+  +register(name: String, email: String, password: String): User
+  +logout(): void
+  +getCurrentUser(): User
+  +isAuthenticated(): Boolean
+  +isAdmin(): Boolean
+}
+
+class Session {
+  +String userId
+  +String token
+  +Date expiresAt
+  --
+  +isValid(): Boolean
+  +refresh(): void
+  +destroy(): void
+}
+
+User "1" -- "*" Task : memiliki >
+Task "1" -- "0..1" AIService : mendapatkan saran dari >
+Admin "1" -- "1" Statistics : memantau >
+Statistics "*" -- "*" Task : menganalisis >
+Statistics "*" -- "*" User : melacak >
+AuthService "1" -- "*" User : mengelola >
+User "1" -- "0..1" Session : memiliki >
+
+note right of AIService
+  AI Service dapat berupa:
+  - Google Gemini API
+  - OpenAI GPT API
+  - Custom ML Model
+end note
+
+note bottom of Admin
+  Admin memiliki akses penuh
+  untuk monitoring dan analytics
+end note
+@enduml
